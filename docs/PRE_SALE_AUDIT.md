@@ -201,3 +201,26 @@ The source also contains buyer-replacement identity/contact placeholders, includ
 8. Finalize screenshots/demo access and seller support/update/pricing fields.
 
 Production remains locked and untouched. No merge, Production deployment/promotion, database migration, feature addition, or final ZIP creation is authorized by this refresh.
+
+
+## QRnode public-page rebrand — 29 November 2026
+
+The seller approved rebranding the six Indonesian public information pages while retaining buyer-editable business identity/contact placeholders. The following source pages have now been updated on the development branch:
+- `about.html`
+- `contact.html`
+- `disclaimer.html`
+- `faq.html`
+- `privacy.html`
+- `terms.html`
+
+Verification on the updated branch confirms:
+- No remaining literal `QR Studio Pro` or `QR STUDIO PRO` brand labels in those six pages.
+- QRnode branding appears in the page titles/content/header/footer.
+- Each page contains a visible buyer-template notice instructing the purchaser to replace business name, email, WhatsApp, country/hours, and operator details and to review legal/privacy wording before publication.
+- The `support@example.com` placeholder remains visible as text, explicitly marked for replacement; dummy `mailto:support@example.com` links were removed so the example address is not presented as an actionable seller support channel.
+- Existing WhatsApp placeholder anchors remain buyer-replacement placeholders; they are not seller contact details.
+- No application feature, database, or Production configuration was changed.
+
+**Validation status:** source-level checks PASS for the six-page legacy-brand scan and placeholder-notice presence. Browser visual/route checks and all CI workflows for the new rebrand commit are pending. The earlier Preview URL and CI results must not be attributed to this new commit.
+
+Remaining independent release blockers are unchanged: `dlv@1.1.3` notice provenance; external runtime asset attribution/privacy review; physical phone-camera and export acceptance; buyer-owned clean-room install/deployment; final allowlist archive/secret scan/build/checksum; final demo/screenshots and seller support/update/pricing decisions. Codester submission remains **NOT READY**. PR #5 stays Draft/open/unmerged; Production stays locked and untouched.
