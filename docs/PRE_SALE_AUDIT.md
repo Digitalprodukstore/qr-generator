@@ -161,3 +161,43 @@ This addendum supersedes older HEAD, Preview URL and CI status snapshots above; 
 6. Finalize screenshots, demo access and seller support/update/pricing fields before Codester submission.
 
 Production remains locked and untouched. No merge, Production deployment/promotion, database migration, feature addition, or ZIP creation is authorized by this audit update.
+
+
+
+## Release evidence refresh — 29 November 2026
+
+This addendum supersedes earlier HEAD, CI, and branding-status snapshots above for the current development branch. Historical evidence remains preserved for the commits it originally describes.
+
+- Exact development branch HEAD: `724190b1217f32acdf453ea9dadb3621a0d4ceee`.
+- PR #5 remains **open / Draft / unmerged**, targeting `lock/qr-studio-pro-premium-v3-2026-10-15`.
+- All **9/9 GitHub Actions workflow runs** associated with this exact SHA completed successfully. The QR Generator workflow's four jobs also passed: Admin auth tests, static checks, QRnode Phase 1 static checks, and Chromium browser QR scan/decode.
+- The browser scan/decode result is CI evidence only; it does not replace a physical phone-camera scan using the buyer's intended device(s).
+- The previous Vercel Preview evidence belongs to an earlier SHA (`b8413e21...`). A Preview matching the current SHA has **not** been independently confirmed. Do not present the earlier Preview URL as current release-candidate evidence.
+- The latest code change remains documentation-only. No application runtime code, feature, database, or Production configuration changed.
+- The PR description was refreshed to record the exact current HEAD, green CI, unconfirmed current-SHA Preview, and remaining release gates.
+
+### Public-facing branding and buyer identity audit — 29 November 2026
+
+A direct source review confirms the following Indonesian public information pages still use the legacy “QR Studio Pro” brand rather than the sale product name “QRnode”:
+- `about.html`
+- `contact.html`
+- `disclaimer.html`
+- `faq.html`
+- `privacy.html`
+- `terms.html`
+
+The source also contains buyer-replacement identity/contact placeholders, including `Nama Bisnis Anda`, `Your Business`, `support@example.com`, and a WhatsApp replacement anchor/text. The FAQ currently exposes `support@example.com` as a clickable support address. These are not valid seller support details and must not be presented as live seller contact information. The pages need either a deliberate QRnode rebrand plus clearly marked buyer setup instructions, or an explicitly buyer-customizable template treatment. No broad public-page rename was made during this audit because it changes customer-facing legal and identity copy.
+
+### Current release decision
+
+**NOT READY for Codester submission.** Green CI does not close legal, branding, operational, and distribution gates. Outstanding items:
+1. Resolve authoritative `dlv@1.1.3` copyright/NOTICE provenance without inventing attribution, or separately review removing/replacing the dependency.
+2. Complete external font/QR encoder asset notice and privacy review.
+3. Decide and implement consistent QRnode public branding and buyer-neutral legal/contact placeholders.
+4. Obtain physical phone-camera scan and PNG/SVG export acceptance.
+5. Confirm a Preview deployment built from the exact current SHA.
+6. Complete buyer-owned clean-room installation/deployment.
+7. Build the explicit-allowlist package only after the preceding gates, then inspect the archive, scan for secrets, extract cleanly, install/build, and record its checksum.
+8. Finalize screenshots/demo access and seller support/update/pricing fields.
+
+Production remains locked and untouched. No merge, Production deployment/promotion, database migration, feature addition, or final ZIP creation is authorized by this refresh.
