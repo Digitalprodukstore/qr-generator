@@ -224,3 +224,20 @@ Verification on the updated branch confirms:
 **Validation status:** source-level checks PASS for the six-page legacy-brand scan and placeholder-notice presence. Browser visual/route checks and all CI workflows for the new rebrand commit are pending. The earlier Preview URL and CI results must not be attributed to this new commit.
 
 Remaining independent release blockers are unchanged: `dlv@1.1.3` notice provenance; external runtime asset attribution/privacy review; physical phone-camera and export acceptance; buyer-owned clean-room install/deployment; final allowlist archive/secret scan/build/checksum; final demo/screenshots and seller support/update/pricing decisions. Codester submission remains **NOT READY**. PR #5 stays Draft/open/unmerged; Production stays locked and untouched.
+
+
+## CI completion and Inter licence provenance — 29 November 2026
+
+### Verified CI and Preview for the pre-documentation source commit
+
+For source commit `fca207cee4867675514cad8eb5fc0e352b927c82`, all **9/9** GitHub Actions workflow runs completed successfully: five push-triggered workflows and four pull-request workflows. The QR Generator checks workflow completed successfully, including its browser-QR scan job; static checks, Admin auth tests, and QRnode Phase 1 static checks also passed. The Vercel Preview deployment for that exact SHA was reported `READY` and its Git SHA matched the branch commit. These results are tied to `fca207c`, not automatically to later documentation commits.
+
+### New third-party review evidence
+
+The Inter font upstream licence provenance was rechecked on 29 November. The `rsms/inter` project identifies Inter as SIL Open Font License 1.1 and its licence file carries the attribution `Copyright (c) 2016 The Inter Project Authors`; Google Fonts' Inter family metadata independently records OFL and the same attribution. This closes the prior gap in identifying Inter's upstream family licence/copyright attribution. It does not pin or byte-verify the dynamic Google Fonts CSS/font binaries currently requested by QRnode. The runtime asset remains remote and the privacy disclosure remains required. Full evidence and limitations are recorded in `docs/THIRD_PARTY_RUNTIME_ASSET_REVIEW.md`.
+
+### Current commit and remaining controls
+
+This audit addendum follows a documentation-only review commit after `fca207c`. CI and Preview must be rechecked against the resulting new branch HEAD before reporting current-HEAD validation. The unresolved `dlv@1.1.3` notice provenance remains a release blocker: it is a transitive Tailwind development/build dependency, its upstream tag declares MIT and names Jason Miller as author, but the tag has no standalone LICENSE file or explicit copyright-holder/year notice. Do not invent attribution. The remaining physical-device QR scan/export acceptance, buyer-owned clean-room deployment, final explicit-allowlist archive/secret scan/build/checksum, and final seller listing/demo/support fields remain outstanding.
+
+**Release decision: NOT READY for Codester submission.** PR #5 remains Draft/open/unmerged. Production remains locked and untouched. No final ZIP, merge, promotion, Production deployment, database migration, or feature change is authorized.
