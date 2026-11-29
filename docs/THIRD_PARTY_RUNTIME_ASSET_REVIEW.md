@@ -99,3 +99,15 @@ No third-party runtime asset was bundled or self-hosted as part of this review. 
 7. Final allowlist ZIP creation, archive/secret scan, clean extraction/build, and checksum.
 
 No ZIP is authorized by this audit update. PR #5 remains Draft/open/unmerged. Production remains locked and untouched.
+
+
+## 9. Inter font licence evidence recheck — 29 November 2026
+
+The Inter font's upstream project now has direct, first-party licence evidence recorded for this audit:
+- The upstream `rsms/inter` repository identifies the family as licensed under SIL Open Font License 1.1.
+- Its `LICENSE.txt` identifies the copyright as `Copyright (c) 2016 The Inter Project Authors` and includes the full OFL 1.1 terms.
+- The Google Fonts family metadata for Inter identifies the family licence as `OFL` and repeats the copyright attribution `Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)`.
+
+This closes the prior gap in identifying Inter's upstream family licence and copyright attribution. It does **not** pin or byte-verify the dynamic CSS/font binaries returned by the Google Fonts API used by QRnode. The current implementation still requests Inter remotely; no Inter font file or OFL text was added to the source archive. Continue disclosing the Google Fonts request in the privacy notice. If Inter is later self-hosted or bundled, preserve the full OFL notice and verify the exact downloaded font revision and metadata.
+
+Evidence references: upstream Inter licence and repository, plus Google Fonts' Inter family metadata. This is source/licence provenance evidence, not a legal opinion or a final runtime-binary verification.
