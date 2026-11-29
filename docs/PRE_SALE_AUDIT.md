@@ -241,3 +241,35 @@ The Inter font upstream licence provenance was rechecked on 29 November. The `rs
 This audit addendum follows a documentation-only review commit after `fca207c`. CI and Preview must be rechecked against the resulting new branch HEAD before reporting current-HEAD validation. The unresolved `dlv@1.1.3` notice provenance remains a release blocker: it is a transitive Tailwind development/build dependency, its upstream tag declares MIT and names Jason Miller as author, but the tag has no standalone LICENSE file or explicit copyright-holder/year notice. Do not invent attribution. The remaining physical-device QR scan/export acceptance, buyer-owned clean-room deployment, final explicit-allowlist archive/secret scan/build/checksum, and final seller listing/demo/support fields remain outstanding.
 
 **Release decision: NOT READY for Codester submission.** PR #5 remains Draft/open/unmerged. Production remains locked and untouched. No final ZIP, merge, promotion, Production deployment, database migration, or feature change is authorized.
+
+
+## Buyer package dependency minimisation review — 29 November 2026
+
+### Verified technical distinction
+
+The repository currently has a committed generated stylesheet at `assets/tailwind.generated.css`. The HTML pages load the generated stylesheet; Tailwind's CLI is used to regenerate that stylesheet from `styles/tailwind.input.css` and `tailwind.config.cjs`. Tailwind CSS v3 documentation describes this same compile-to-static-CSS workflow. The deployed static pages do not need the Tailwind CLI at browser runtime.
+
+The current `package.json` contains:
+- Runtime dependency: `@neondatabase/serverless` (used by the optional Neon database-health API endpoint).
+- Development dependency: `tailwindcss@3.4.17` (CSS authoring/build toolchain).
+- Build script: `build:css`, which invokes the Tailwind CLI.
+
+The lockfile's `dlv@1.1.3` entry is a transitive development dependency under Tailwind's toolchain. npm distinguishes production dependencies from development-only dependencies; Tailwind's own v3 documentation confirms that its CLI compiles source directives into a static CSS file that is then linked by the HTML.
+
+### Packaging decision — recommendation, not yet implemented
+
+Do **not** remove Tailwind from the canonical development branch or alter the existing CI build path merely to address the buyer archive. Instead, prepare a separate release-staging manifest for the buyer package:
+1. Retain only actual runtime dependencies in the buyer-facing `package.json` (currently `@neondatabase/serverless`, subject to endpoint/import recheck).
+2. Omit the Tailwind `build:css` script and development-only Tailwind dependency from the buyer manifest; include the already-generated `assets/tailwind.generated.css`.
+3. Generate a matching buyer `package-lock.json` from that staged manifest using a clean, reproducible npm process. Do not hand-edit lockfile dependency records.
+4. Keep the Tailwind config/input and full development lockfile out of the buyer ZIP unless the listing explicitly promises CSS source rebuilding. If CSS customization/build tooling is promised, retain the full toolchain and resolve its third-party notices instead.
+5. Test the staged package with a clean extraction, `npm ci`, the documented Vercel static deployment configuration, and the complete Admin API test suite. Confirm the optional Neon health endpoint still works when configured and fails safely when not configured.
+6. Re-scan the exact staged archive and generated SBOM; ensure the buyer manifest and lockfile no longer include `tailwindcss` or `dlv`.
+
+This route may remove the `dlv@1.1.3` build-tool notice issue from the **buyer archive**, but it does not erase the dependency from the seller's development repository or excuse the seller from retaining its own dependency/SBOM records. No claim is made that the buyer-only manifest or clean-room archive has already been built or tested.
+
+### Current-HEAD CI and Preview recheck
+
+For branch HEAD `23bc8b3667ed7d302524eb9ac8720702b35dd4a8`, all 9/9 GitHub Actions workflow runs completed successfully (five push-triggered and four pull-request runs). The push-triggered QR Generator checks run `46225465581` passed all four jobs: static checks, QRnode Phase 1 static checks, Admin auth tests, and browser-QR scan. The Vercel Preview deployment `dpl_Cr5NPaf1Kw7JmM1jCPNSZBWFf6pq` reached `READY` with the exact same Git SHA. These results apply to `23bc8b3` and are not a test of a future buyer-staging archive.
+
+**Release status remains NOT READY.** Buyer-only manifest generation, clean-room install/deployment, physical-device QR scan/export acceptance, final allowlist archive/secret scan/build/checksum, and remaining legal/third-party notice review are outstanding. PR #5 remains Draft/open/unmerged. Production remains locked and untouched. No ZIP, merge, Production deployment/promotion, database migration, or feature change is authorized.
