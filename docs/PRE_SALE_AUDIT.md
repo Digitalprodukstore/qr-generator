@@ -273,3 +273,29 @@ This route may remove the `dlv@1.1.3` build-tool notice issue from the **buyer a
 For branch HEAD `23bc8b3667ed7d302524eb9ac8720702b35dd4a8`, all 9/9 GitHub Actions workflow runs completed successfully (five push-triggered and four pull-request runs). The push-triggered QR Generator checks run `46225465581` passed all four jobs: static checks, QRnode Phase 1 static checks, Admin auth tests, and browser-QR scan. The Vercel Preview deployment `dpl_Cr5NPaf1Kw7JmM1jCPNSZBWFf6pq` reached `READY` with the exact same Git SHA. These results apply to `23bc8b3` and are not a test of a future buyer-staging archive.
 
 **Release status remains NOT READY.** Buyer-only manifest generation, clean-room install/deployment, physical-device QR scan/export acceptance, final allowlist archive/secret scan/build/checksum, and remaining legal/third-party notice review are outstanding. PR #5 remains Draft/open/unmerged. Production remains locked and untouched. No ZIP, merge, Production deployment/promotion, database migration, or feature change is authorized.
+
+
+## Exact-HEAD release evidence refresh — 19 December 2026
+
+This addendum supersedes earlier current-HEAD and Preview status snapshots above. Historical entries remain evidence for the commits they originally describe.
+
+- Development branch: `fix/qrnode-phase1-adoption-2026-11-02`.
+- Exact branch HEAD: `9b8bcdecf766703840a926e282247f799698eed0` (documentation-only commit, parent `23bc8b3667ed7d302524eb9ac8720702b35dd4a8`).
+- Vercel Preview deployment: `https://qr-generator-ctkkv5ayc-risakil.vercel.app`, state **READY**, branch matches, deployed commit `9b8bcdecf766703840a926e282247f799698eed0`. Preview and GitHub branch HEAD are an exact SHA match.
+- GitHub Actions for this exact SHA: **9/9 successful** — five push-triggered workflows and four pull-request workflows. The push set includes QR Generator checks, Phase 2 checks, Phase 3 schema guard, full Git-history secret scan, and CycloneDX SBOM. The four pull-request workflows also completed successfully.
+- PR #5 remains **open / Draft / unmerged**, targeting `lock/qr-studio-pro-premium-v3-2026-10-15`. Its prior description contained stale HEAD/Preview/CI details; it has been refreshed to match this evidence.
+- `package.json` still declares `tailwindcss@3.4.17` as a development dependency and `@neondatabase/serverless` as a runtime dependency. `dlv@1.1.3` remains in the development lockfile. No buyer-only manifest or regenerated buyer lockfile has yet been created or tested.
+- The root README describes the product as the Static QR Edition and explicitly excludes Dynamic QR, redirect resolution, campaign analytics, cloud-synced projects and active AdSense. This remains the sale scope.
+
+### Release gates still open
+
+1. Prepare a separate buyer-staging package/manifest and generate its lockfile reproducibly; do not alter the canonical development dependency graph just to change the buyer ZIP.
+2. Verify whether the Neon driver is required by the Admin database-health endpoint in the final buyer package; preserve the endpoint's documented behavior.
+3. Close the `dlv@1.1.3` notice issue for any archive that still includes it, or prove its exclusion from the exact buyer archive and retain seller-side SBOM records.
+4. Complete third-party runtime asset rights, attribution, version and privacy review for the remote QR encoder, Google Fonts and Material Symbols.
+5. Complete real-device phone-camera scan and PNG/SVG export/share acceptance.
+6. Complete buyer-owned clean-room Preview deployment with buyer-owned credentials and Upstash resources.
+7. Only after prior gates close, build the explicit-allowlist ZIP, inspect it, scan it for secrets, extract/install/test it cleanly, and record its checksum.
+8. Finalize listing screenshots, demo, seller support/update/pricing fields and licence wording.
+
+**Release decision remains NOT READY for Codester submission.** CI and Preview are green for the exact current HEAD, but they do not close physical-device, legal/asset, buyer-installation or archive gates. Production `https://qrnode.boothpro.my.id/` remains locked and untouched. No merge, Production deployment/promotion, database migration, or final ZIP creation is authorized.
