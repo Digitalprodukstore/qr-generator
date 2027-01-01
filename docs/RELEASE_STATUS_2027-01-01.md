@@ -98,3 +98,42 @@ The buyer notice inventory now records the upstream licensing and runtime status
 5. Finalize Codester screenshots/demo, support/update/pricing fields and verify listing copy against the current selected Codester Regular/Extended licence terms.
 
 **Decision: Engineering CI and Preview PASS; commercial release/Codester submission NOT READY.** PR #5 remains Draft/open/unmerged. Do not merge, promote, or touch Production `https://qrnode.boothpro.my.id/`.
+
+
+## Deadline checkpoint — 2 January 2027
+
+This checkpoint supersedes earlier HEAD/Preview references above where they differ. It records the latest verifiable state without changing release permissions.
+
+### Latest exact-HEAD verification
+
+- Working branch: `fix/qrnode-phase1-adoption-2026-11-02`.
+- Latest verified code HEAD before this documentation checkpoint: `54c9080d8977f27fba5a34f018cca1a9515e9187`.
+- Vercel Preview for that exact HEAD: `https://qr-generator-r3ee10i28-risakil.vercel.app`, state **READY** (per deployment verification recorded in PR #5).
+- Push workflows on exact HEAD: **5/5 completed successfully** — QR Generator checks, Phase 2 premium checks, Phase 3 schema guard, Full Git History Secret Scan, CycloneDX SBOM.
+- Pull-request workflows on exact HEAD: **4/4 completed successfully** — Phase 2, Phase 3, Full Git History Secret Scan, CycloneDX SBOM.
+- QR Generator workflow: **4/4 jobs PASS**, including static checks, Phase 1 checks, Admin authentication tests, and browser QR regression.
+- npm audit: **0 vulnerabilities reported at the time of that workflow run**. This is a time-specific result, not a permanent guarantee.
+
+### Buyer-package preflight
+
+- `scripts/verify-buyer-package.mjs` and `.github/workflows/buyer-package-preflight.yml` are present.
+- Buyer package preflight run `53155995531` on package-content HEAD `e02ba7bac5e89a71d8468b6eaa30847752afe7b5`: **PASS**.
+- Seven preflight checks passed for 35 candidate files, unique archive destinations, buyer README links, buyer-only runtime manifest/lockfile, seller-only exclusions, privacy disclosures, and third-party notice coverage.
+- The only later change to package content was none; HEAD `54c9080` changed release-status documentation only. **No final ZIP has been created or approved.**
+
+### Release gate decision as of 2 January 2027
+
+| Gate | Status | What remains |
+|---|---|---|
+| Engineering CI / browser regression | **PASS** | Continue to rerun on any code change. |
+| Vercel Preview deployment | **PASS** | Preview only; Production stays locked. |
+| Buyer-package allowlist preflight | **PASS** | This is not an archive build or clean-room install. |
+| Physical Android/iPhone camera + download/share acceptance | **NOT TESTED** | Must be tested on real devices; automated Chromium is not a substitute. |
+| Buyer-owned Vercel + Upstash Admin acceptance | **NOT TESTED** | Buyer must provision own resources and credentials; seller Preview's missing Upstash causes settings API 503. |
+| Seller/business contact placeholders | **BLOCKED** | Owner must provide approved public business name, support email, and WhatsApp contact; do not infer or fabricate. |
+| Final ZIP / secret scan / clean extraction / install | **NOT BUILT** | Only after the above gates close; build from allowlist and record SHA-256. |
+| Codester listing and handover | **NOT READY** | Requires final package, screenshots/demo, support/update/pricing details, and licence/listing consistency review. |
+
+### Guardrails
+
+PR #5 remains Draft/open/unmerged. Do not merge, promote, deploy Production, change Production configuration, run migrations, or distribute an archive. Production `https://qrnode.boothpro.my.id/` remains locked and untouched. A deadline does not waive real-device, buyer-owned-resource, seller-identity, or distribution-security acceptance.
