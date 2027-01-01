@@ -1,12 +1,12 @@
 # QRnode — Codester Listing Draft (Seller Internal)
 
 **Status:** DRAFT — NOT READY FOR SUBMISSION  
-**Checkpoint:** 2 January 2027  
+**Checkpoint:** 2 January 2027 — refreshed after live GitHub/Vercel verification  
 **Seller / author display name:** Digital Produk Store  
 **Temporary support email:** Namachanel89@gmail.com — confirm before publication if it changes  
 **WhatsApp:** 0881022062137  
 **Working branch:** `fix/qrnode-phase1-adoption-2026-11-02`  
-**Current Preview:** https://qr-generator-f68q1tqeh-risakil.vercel.app (READY; Preview only)  
+**Current Preview:** https://qr-generator-f8e1g3x12-risakil.vercel.app (READY; commit `e09e950f879a6ca5cff2d4620736658d14a1bee9`; Preview only)  
 **Production:** `https://qrnode.boothpro.my.id/` — LOCKED; do not alter or promote.
 
 This document is seller-internal preparation material and must not be included in the buyer download package.
@@ -82,12 +82,12 @@ The upload guide states that the item and documentation should be in English. Th
 
 ## 4. Current engineering and Preview evidence
 
-- Latest release-documentation checkpoint commit: `5848b4cdd10b24fc618bb18bdd343b8baf10a8e0`.
-- Vercel Preview for the exact checkpoint SHA: **READY**.
+- Latest verified branch HEAD: `e09e950f879a6ca5cff2d4620736658d14a1bee9` (`docs: refresh internal Codester listing draft and release gates`).
+- Vercel Preview for the exact latest branch HEAD: **READY** — deployment `dpl_AfHwsNNHPV8AYkdkFpHVELxPUsjj`.
 - Preview root, `/contact.html`, and `/privacy.html` returned HTTP 200 in smoke checks.
 - Contact and legal pages intentionally retain buyer-editable business placeholders; seller details are not embedded into buyer templates.
 - Application-code/tested HEAD: `54c9080d8977f27fba5a34f018cca1a9515e9187`.
-- CI evidence at tested HEAD: push workflows 5/5 PASS; PR workflows 4/4 PASS; QR Generator workflow 4/4 jobs PASS; Phase 2, Phase 3 schema guard, Full Git History Secret Scan, and CycloneDX SBOM PASS.
+- Latest push workflows associated with branch HEAD `e09e950`: **5/5 completed successfully** (QR Generator checks, Phase 2, Phase 3 schema guard, Full Git History Secret Scan, CycloneDX SBOM). The exact application-code/tested HEAD remains `54c9080d8977f27fba5a34f018cca1a9515e9187`; later changes are release/listing documentation only.
 - Buyer package preflight on package-content HEAD `e02ba7bac5e89a71d8468b6eaa30847752afe7b5`: PASS for 35 explicit candidate files.
 - These checks do not substitute for physical-device acceptance, buyer-owned clean-room deployment, final archive validation, or marketplace approval.
 
