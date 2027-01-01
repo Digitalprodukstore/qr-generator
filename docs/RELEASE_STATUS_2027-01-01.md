@@ -137,3 +137,18 @@ This checkpoint supersedes earlier HEAD/Preview references above where they diff
 ### Guardrails
 
 PR #5 remains Draft/open/unmerged. Do not merge, promote, deploy Production, change Production configuration, run migrations, or distribute an archive. Production `https://qrnode.boothpro.my.id/` remains locked and untouched. A deadline does not waive real-device, buyer-owned-resource, seller-identity, or distribution-security acceptance.
+
+
+## Seller contact details supplied — 2 January 2027
+
+The seller supplied the following public-facing identity details for QRnode listing/support preparation:
+
+- Seller / manager display name: **Digital Produk Store**.
+- Support email: **Namachanel89@gmail.com** — explicitly temporary; replace with the permanent support address before final public listing if it changes.
+- WhatsApp: **0881022062137** (international WhatsApp link format: `https://wa.me/62881022062137`).
+
+Handling rules:
+- These details are seller-owned contact information, not buyer deployment identity.
+- Keep buyer-distributed `about.html`, `contact.html`, `privacy.html`, `terms.html`, and `disclaimer.html` as buyer-editable templates. Do not hard-code the seller's email or WhatsApp into the buyer package.
+- The seller details may be used in seller-controlled Codester listing/support materials and seller-facing demo content after the seller confirms the final public email.
+- This closes the missing-name and WhatsApp input items. The support-email item is **PARTIAL / TEMPORARY**, not final-publication approval.
