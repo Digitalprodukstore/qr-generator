@@ -1,131 +1,112 @@
-# Codester Listing Draft — QRnode
+# QRnode — Codester Listing Draft (Seller Internal)
 
-Status: Draft for seller review. Do not publish until licence, source package, demo, screenshots, and final QA are approved.
+**Status:** DRAFT — NOT READY FOR SUBMISSION  
+**Checkpoint:** 2 January 2027  
+**Seller / author display name:** Digital Produk Store  
+**Temporary support email:** Namachanel89@gmail.com — confirm before publication if it changes  
+**WhatsApp:** 0881022062137  
+**Working branch:** `fix/qrnode-phase1-adoption-2026-11-02`  
+**Current Preview:** https://qr-generator-f68q1tqeh-risakil.vercel.app (READY; Preview only)  
+**Production:** `https://qrnode.boothpro.my.id/` — LOCKED; do not alter or promote.
 
-## Product title
+This document is seller-internal preparation material and must not be included in the buyer download package.
 
-QRnode — 18-Type Static QR Code Generator with PNG/SVG Export
+## 1. Marketplace fields — proposed
 
-## Short description
+- **Item name:** QRnode — Static QR Code Generator with PNG/SVG Export
+- **Category:** Scripts & Code (select the closest currently available subcategory in the live author upload form; do not label this as a PHP script).
+- **Short description (under 130 characters):** Create 18 types of static QR codes, customize designs, and export crisp PNG or SVG files in your browser.
+- **Tags:** qr code, qr generator, static qr, png export, svg export, javascript, web app, qr design
+- **Demo URL:** PENDING final demo-access review. The current Preview may be used only if it is publicly accessible and approved for reviewer/buyer demo use. Do not change or promote Production as part of this step.
+- **Video URL:** Optional; not provided yet.
+- **Price:** PENDING seller decision.
+- **Development time:** PENDING; enter a truthful estimate of actual development hours, not installation time.
+- **Support period / updates:** PENDING seller decision. Do not promise an unapproved duration.
+- **Public support email:** Temporary email supplied above; confirm final publication address before submission.
 
-A responsive, bilingual static QR code generator with 18 QR categories, customizable designs, and high-quality PNG/SVG export. Includes an optional server-protected Admin area for shared QR-type settings.
+## 2. Full description draft (English)
 
-## Product category
+### Create and customize static QR codes in your browser
 
-PHP Scripts / JavaScript / Tools (choose the closest category available in the Codester submission form; the product uses browser JavaScript and Vercel serverless API routes, not a PHP backend).
+QRnode is a browser-first static QR code generator for individuals, creators, and businesses that need a straightforward way to create, customize, and export QR codes. It includes 18 static QR data categories, a responsive Indonesian/English interface, and PNG/SVG export.
 
-## Suggested tags
+Choose a QR category, enter and validate the required information, customize the visual style, review the result, and export the generated code. QR generation for the public generator flow runs in the browser.
 
-QR Code, QR Generator, Static QR, JavaScript, PNG Export, SVG Export, Responsive, Admin Dashboard, Vercel, Upstash Redis, Bilingual
+### Key features
 
-## Full description
-
-### Create and customize QR codes in your browser
-
-QRnode is a browser-first QR code generator designed for personal use, creators, and businesses that need a straightforward way to create and export static QR codes.
-
-The interface includes 18 QR categories grouped into Basic, Communication, Business, and Marketing & Event. Users can enter the relevant data, customize the visual appearance, preview the result, and export the QR code as PNG or SVG.
-
-### Main features
-
-- 18 static QR categories across four groups.
+- 18 static QR categories across common personal, communication, business, and marketing/event use cases.
 - Category-specific input and payload validation.
 - PNG and SVG export.
-- Logo, color, gradient, and preset customization.
-- Premium Design Studio.
+- Custom colors, gradients, logo placement, and design presets.
+- Premium Design Studio with contrast controls.
 - Indonesian and English interfaces.
-- Responsive layout for modern desktop and mobile browsers.
-- Up to eight recent projects stored locally in the visitor's browser.
-- Optional server-protected Admin area.
-- Admin controls to enable or disable the available QR types globally.
-- Shared Admin settings stored through buyer-configured Upstash Redis.
-- Signed Admin session cookies and login rate limiting.
+- Responsive layouts for mobile, tablet, and desktop browsers.
+- Up to eight recent projects stored locally in the same browser.
+- Optional protected Admin area for shared QR-type settings when the buyer configures their own Upstash Redis service.
+- Buyer installation documentation and third-party notices.
 
-### Technology
+### Important scope notes
 
-- HTML, CSS, and browser JavaScript.
-- Vercel serverless API routes for Admin features.
-- Upstash Redis REST for Admin sessions, login rate limiting, and shared settings.
-- Optional Neon PostgreSQL connectivity probe for Admin diagnostics.
-- Tailwind CSS compiled into a local stylesheet.
+This is the Static QR Edition, supplied on an AS-IS basis. It does not provide Dynamic QR management, editable redirects, redirect resolution, campaign analytics, cloud-synchronized projects, or active Google AdSense integration. A static QR code cannot have its destination edited after creation; create a new code if its content changes. Recent projects are stored locally in the current browser/device and are not automatically synchronized.
 
-### Installation
+The optional Admin feature requires the buyer's own Vercel deployment and Upstash Redis configuration. Shared Admin settings are not available until those buyer-owned services and environment variables are configured. The seller's hosting, database, domain, credentials, and subscriptions are not included.
 
-The buyer deploys an independent copy using their own GitHub repository and Vercel project. Admin functionality requires the buyer's own Upstash Redis database and environment variables. A custom domain can be connected through the buyer's Vercel project and DNS provider.
+### Technical requirements
 
-The download includes a buyer installation guide covering deployment, Admin credential setup, Redis configuration, custom domain setup, and a Preview acceptance checklist.
+- Node.js 20 or newer and npm for installation and local tooling.
+- A Vercel account/project for serverless Admin endpoints.
+- An Upstash Redis database for Admin sessions, login rate limiting, and shared settings.
+- Optional Neon PostgreSQL only if the buyer wants to use the database-health probe; it is not required for static QR generation or Admin settings storage.
+- A modern browser with JavaScript enabled.
 
-### Important scope and limitations
+### Included documentation
 
-- This is a **static QR generator**. The destination/content is embedded in the QR code and cannot be changed after generation.
-- Dynamic QR CRUD, redirect resolution, campaign analytics, and campaign management are not included.
-- Recent projects are stored in browser localStorage and are not synchronized to the cloud.
-- The optional Neon health check only tests database connectivity; it does not enable Dynamic QR functionality.
-- Ad/sponsor settings are configuration placeholders. Active AdSense integration and approval are not included.
-- Hosting, domain, database, and third-party service accounts are not included. Buyers create and pay for their own provider accounts as applicable.
-- Buyers must replace example domain, contact, legal, privacy, and business details before public launch.
+The buyer package is intended to include the buyer README, installation guide, Admin settings setup, feature matrix, handover checklist, application licence notice, and third-party asset/runtime notices.
 
-## Included files
+### Licence
 
-- Complete application source code.
-- Vercel serverless Admin API routes.
-- Compiled CSS and source styling configuration.
-- Package manifest and lockfile.
-- Buyer Installation Guide.
-- Buyer Handover Checklist.
-- AS-IS Feature Matrix.
-- Third-party licence/NOTICE files required for included dependencies and bundled assets, once legally reviewed and cleared.
-- Buyer-facing privacy/legal notices and installation documentation.
+The item is licensed under the buyer's selected Codester Regular or Extended licence. The seller retains ownership. Buyers may not resell the item as-is under either licence. Refer to Codester's current licence terms for permitted project use and source-file distribution.
 
-## Requirements
+## 3. Required listing assets and fields
 
-- Node.js and npm for dependency installation/build tasks.
-- GitHub account for buyer-owned source repository (recommended).
-- Vercel account/project for serverless Admin API deployment.
-- Upstash Redis database for Admin login, sessions, rate limiting, and global settings.
-- Optional Neon PostgreSQL database only for the Admin database-health probe.
-- Optional buyer-owned domain and DNS access.
+Codester's current upload guide specifies:
+- Main download as a ZIP containing the item and documentation.
+- Preview image: **800 × 400 px**.
+- Icon: **200 × 200 px**; use a designed icon rather than a raw screenshot.
+- Screenshot archive: ZIP containing **3–9 JPG/PNG screenshots**.
+- Product name, short description (up to 130 characters), full description, development time, category/attributes, tags, and price.
+- Live demo URL.
+- YouTube video URL is optional.
 
-## Licence and support fields to complete before submission
+The upload guide states that the item and documentation should be in English. The buyer package must therefore have a complete English-facing documentation experience before submission; do not assume that Indonesian-only docs are sufficient.
 
-- Codester licence type(s): use the platform's supported Regular and Extended licence options.
-- Seller support policy: [seller to define].
-- Updates policy: [seller to define].
-- Final price: [seller to set in Codester].
-- Demo URL: [insert buyer-accessible Preview/demo URL after final QA].
-- Screenshots: [prepare original screenshots from the approved release build].
-- Application source licence: seller-approved non-exclusive model is recorded in `APPLICATION-LICENSE.md`; third-party notices and asset redistribution rights remain subject to final review before upload.
+## 4. Current engineering and Preview evidence
 
-## Claims intentionally not made
+- Latest release-documentation checkpoint commit: `5848b4cdd10b24fc618bb18bdd343b8baf10a8e0`.
+- Vercel Preview for the exact checkpoint SHA: **READY**.
+- Preview root, `/contact.html`, and `/privacy.html` returned HTTP 200 in smoke checks.
+- Contact and legal pages intentionally retain buyer-editable business placeholders; seller details are not embedded into buyer templates.
+- Application-code/tested HEAD: `54c9080d8977f27fba5a34f018cca1a9515e9187`.
+- CI evidence at tested HEAD: push workflows 5/5 PASS; PR workflows 4/4 PASS; QR Generator workflow 4/4 jobs PASS; Phase 2, Phase 3 schema guard, Full Git History Secret Scan, and CycloneDX SBOM PASS.
+- Buyer package preflight on package-content HEAD `e02ba7bac5e89a71d8468b6eaa30847752afe7b5`: PASS for 35 explicit candidate files.
+- These checks do not substitute for physical-device acceptance, buyer-owned clean-room deployment, final archive validation, or marketplace approval.
 
-Do not advertise Dynamic QR, editable QR destinations, scan analytics, campaign tracking, cloud-synced project history, active AdSense monetization, independent security certification, or guaranteed universal compatibility.
+## 5. Release blockers — do not submit yet
 
+1. Physical iOS and Android device acceptance — **NOT TESTED**.
+2. Buyer-owned clean-room installation and Admin acceptance with buyer-owned Vercel + Upstash — **NOT TESTED**.
+3. Seller support email remains temporary — confirm final public address before publication.
+4. Final buyer ZIP — **NOT BUILT**; build only after release gates close.
+5. Archive extraction, secret scan, clean install, buyer Preview deployment, and SHA-256 checksum — **NOT TESTED**.
+6. Demo URL selection and public reviewer access review — **PENDING**.
+7. 800×400 preview image, 200×200 icon, and 3–9 clean product screenshots — **NOT CREATED / NOT ACCEPTED**.
+8. Price, truthful development hours, support/update commitment, and optional video — **PENDING seller decision**.
+9. Complete English buyer documentation review — **PENDING**.
+10. Final third-party rights/notice and current Codester listing-field review — **PENDING**.
 
-## Seller QA status — 19 November 2026
+## 6. Guardrails
 
-This listing remains a draft and is not submission-ready. The latest code HEAD tested by CI (`cc7dcac753dc6007955dbf3c602230775c22d704`) passed the Chromium QR/browser workflow, static checks, Admin auth tests, Phase 2/3 guards, Gitleaks scan and CycloneDX SBOM/notice collection. The branch subsequently received documentation-only audit updates; all CI must be rerun on the exact release candidate.
-
-Open submission blockers: authoritative `dlv@1.1.3` redistribution notice evidence; external QR encoder/font/icon rights, attribution and privacy review; seller-approved application source licence; physical-device QA; public demo access confirmation; final allowlist ZIP and checksum; buyer-owned clean-room deployment. Do not upload this listing or claim that the product is security-certified or licence-cleared until these items are closed.
-
-
-## Current QA and licence status — 22 November 2026
-
-- Latest verified development branch commit before this documentation refresh: `8467ef7de47280c231bf37dc250cb0b319dcecc9`; all nine CI workflow runs for that exact SHA completed successfully.
-- Seller approval for the non-exclusive application-licence model has been received and recorded. It is no longer an outstanding owner-approval gate.
-- The current sale branch is being updated with buyer-facing privacy disclosures to match the actual runtime: Google Fonts and the cdnjs QR encoder are remote assets; Tailwind CSS is compiled and served locally.
-- Submission remains blocked by the unresolved authoritative `dlv@1.1.3` copyright/NOTICE wording, final third-party asset/licence/privacy review, physical phone-camera QA, buyer-owned clean install/deployment, final ZIP allowlist/archive/secret validation, and final demo/screenshots. Do not publish this draft or claim distribution clearance.
-
-
-## Seller review update — 24 November 2026
-
-Current release-candidate evidence supersedes the earlier dated status snapshots above:
-- Development branch commit: `a41a29d7f599c568dea76385c6ea677753caaf09`.
-- All nine GitHub Actions workflows on that exact SHA passed.
-- Vercel Preview: https://qr-generator-6tkp2f9hk-risakil.vercel.app (READY; not independently certified route-by-route or as anonymous buyer access).
-- Seller approval for the non-exclusive application-use licence is received and recorded in `APPLICATION-LICENSE.md`.
-
-**Still not ready for submission.** The exact third-party runtime asset review is recorded in `docs/THIRD_PARTY_RUNTIME_ASSET_REVIEW.md`. The `dlv@1.1.3` package declares MIT in npm/upstream metadata, but upstream tag 1.1.3 has no standalone LICENSE file or explicit copyright-year/holder statement. Do not use unverified third-party copyright attribution. Google Fonts and cdnjs QR encoder are remote runtime requests, not bundled files in the current source allowlist; privacy disclosures must remain accurate.
-
-Outstanding acceptance items: physical phone-camera tests; buyer-owned clean-room installation/deployment; final explicit-allowlist ZIP, archive secret scan, extraction/install/build verification and checksum; final screenshots/demo review; and seller support/update/pricing decisions. No Dynamic QR or other excluded functionality should be claimed.
-
-Do not publish this listing, upload a source ZIP, or claim legal/security certification until all release gates are closed.
+- This document is seller-internal and excluded from the buyer ZIP allowlist.
+- Keep PR #5 Draft/open/unmerged.
+- Do not merge, promote, deploy to Production, change Production configuration, run migrations, or create/deliver a final ZIP without separate explicit seller approval.
+- Production domain `https://qrnode.boothpro.my.id/` remains locked and untouched.
