@@ -44,6 +44,7 @@ const files = [
   ['docs/BUYER_HANDOVER_CHECKLIST.md', 'docs/BUYER_HANDOVER_CHECKLIST.md'],
   ['docs/AS_IS_FEATURE_MATRIX.md', 'docs/AS_IS_FEATURE_MATRIX.md'],
   ['docs/GLOBAL_ADMIN_SETTINGS_SETUP.md', 'docs/GLOBAL_ADMIN_SETTINGS_SETUP.md'],
+  ['docs/THIRD_PARTY_ASSET_NOTICES.md', 'docs/THIRD_PARTY_ASSET_NOTICES.md'],
 ];
 
 const forbiddenPath = /(^|\/)(?:\.git|\.vercel|node_modules|\.env(?:\..*)?|\.npm|coverage|playwright-report|test-results)(?:\/|$)/i;
