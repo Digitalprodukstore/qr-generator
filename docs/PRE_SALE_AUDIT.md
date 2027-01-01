@@ -299,3 +299,27 @@ This addendum supersedes earlier current-HEAD and Preview status snapshots above
 8. Finalize listing screenshots, demo, seller support/update/pricing fields and licence wording.
 
 **Release decision remains NOT READY for Codester submission.** CI and Preview are green for the exact current HEAD, but they do not close physical-device, legal/asset, buyer-installation or archive gates. Production `https://qrnode.boothpro.my.id/` remains locked and untouched. No merge, Production deployment/promotion, database migration, or final ZIP creation is authorized.
+
+
+## Exact-HEAD release evidence refresh — 1 January 2027
+
+- Branch: `fix/qrnode-phase1-adoption-2026-11-02`.
+- Latest reviewed commit before this addendum: `e3269a161022544a2859f52e519c7a6bc777c0f6`; the browser workflow run `53151922120` completed with a **failure** in its final generated-assets commit step. This is not a QR feature/test failure: the log confirms QR decoding, Premium Design Studio, responsive viewport checks, npm high/critical audit, Tailwind compilation, and buyer-only lockfile generation all passed. The final step failed because Git attempted to rebase while generated files were unstaged.
+- The CI workflow has now been corrected to stash tracked and untracked generated outputs before rebasing, then restore and commit the generated files. This fix is committed as `e6e25f1af1816d921c7bf8cb1fc3f0e7f80b6057`; its full CI rerun is pending at the time of this note.
+- The browser log explicitly passed phone viewport checks at 320x740, 375x812, and 430x932, plus tablet/small-laptop checks at 768x1024 and 1024x768. The test reported no horizontal overflow and confirmed the QR frame, canvas, download, and share actions fit within each viewport. This is automated Chromium viewport evidence, not physical-device QA.
+- Buyer runtime manifest and lockfile are present under `distribution-staging/`. The browser job successfully installed that buyer dependency set and asserted that Tailwind build tooling and `dlv` are excluded. The manifest pins `@neondatabase/serverless@1.2.1` for the optional Admin database-health probe. The buyer package must use these files at ZIP root; do not substitute the seller development root manifest/lockfile.
+- The privacy, terms, and contact pages still contain explicit buyer placeholders, including `support@example.com`, `Nama Bisnis Anda`, and WhatsApp contact replacement text. These are intentional template placeholders, but they block seller publication as a final hosted product and must be clearly disclosed/replaced in the buyer's own deployment. Do not invent the seller's business identity or contact details.
+- Preview deployment on the branch was READY at `https://qr-generator-e459m9ev1-risakil.vercel.app` for commit `e3269a161022544a2859f52e519c7a6bc777c0f6`. A new Preview and CI run are expected for the workflow-fix commit; do not infer their result from the earlier deployment.
+- PR #5 remains Draft/open/unmerged. Production `https://qrnode.boothpro.my.id/` remains locked and untouched.
+
+### Current blockers remain
+
+1. Wait for the exact-HEAD CI rerun after the workflow stash/rebase fix; verify generated lockfile/CSS commit does not create a loop or conflict.
+2. Complete third-party runtime asset rights, attribution, version and privacy review for the remote QR encoder, Google Fonts, and Material Symbols. The buyer-only lockfile isolation does not resolve CDN asset licensing.
+3. Keep the buyer contact/business placeholders marked as buyer setup fields; owner must provide accurate business/contact details before a seller-controlled public launch or final listing screenshots.
+4. Complete physical-device phone-camera scanning and PNG/SVG export/share checks.
+5. Build the final ZIP from the explicit allowlist only after release gates close; inspect, secret-scan, extract, install, and checksum it.
+6. Complete buyer-owned Vercel + Upstash clean-room Preview acceptance.
+7. Finalize Codester listing, original screenshots, demo access, seller support/update fields, and licence wording.
+
+**Sale decision: NOT READY for Codester submission.** No final ZIP, PR merge, Production deployment/promotion, Production environment change, or database migration is authorized by this work.
