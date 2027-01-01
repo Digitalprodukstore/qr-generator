@@ -22,8 +22,9 @@ Include application files required for the buyer to build and deploy the current
 - `qrnode-upgrade.js` (required: both Indonesian and English generator pages load this script for the 18 QR categories, payload validation, Design Studio, and export features).
 - `api/_adminAuth.js`, `api/_adminRateLimit.js`, `api/_redisFetch.js`, `api/_sameOrigin.js`, and `api/admin/{database-health,login,logout,session,settings}.js` (the server-side Admin features required by this edition).
 - `assets/tailwind.generated.css`.
-- `styles/tailwind.input.css`, `tailwind.config.cjs`.
-- `package.json`, `package-lock.json`.
+- `distribution-staging/package.json` and the generated `distribution-staging/package-lock.json` as the buyer runtime manifest/lockfile (copy these to the ZIP root as `package.json` and `package-lock.json`).
+- `assets/tailwind.generated.css` as the precompiled stylesheet. Do not include Tailwind build tooling in the buyer runtime package; the buyer does not need to rebuild CSS to deploy the delivered application.
+- The root `package.json` and `package-lock.json` from the seller development environment are **not** included. Use the buyer-only manifest and lockfile from `distribution-staging/` instead. This keeps the `tailwindcss` build toolchain and transitive `dlv@1.1.3` out of the buyer dependency installation.
 - `APPLICATION-LICENSE.md`.
 - `vercel.json`, `.gitignore`.
 - Buyer-facing documentation: use `docs/BUYER_README.md` as the root `README.md` in the ZIP, plus `docs/AS_IS_FEATURE_MATRIX.md`, `docs/BUYER_INSTALLATION_GUIDE.md`, `docs/BUYER_HANDOVER_CHECKLIST.md`, and `docs/GLOBAL_ADMIN_SETTINGS_SETUP.md`. Include third-party licence notices only after the complete SBOM and redistribution review establishes the exact required files.
@@ -53,7 +54,7 @@ Before the release archive is created, verify that buyer-facing placeholders rem
 
 ## Packaging validation steps
 
-1. Re-run and inspect the complete npm audit on the exact release candidate. The latest 19 November browser CI on the prior code HEAD passed `npm audit --audit-level=high`; do not describe this as zero vulnerabilities or permanent upstream advisory resolution. Reassess any currently reported `picomatch` advisory and document a risk disposition.
+1. Re-run and inspect the complete npm audit on the exact release candidate. The 1 January 2027 CI on commit `08675fab8e40ddcac07b909bc80c635ace1bbfb4` passed `npm audit --audit-level=high`; do not describe this as zero vulnerabilities or permanent upstream advisory resolution. Reassess any currently reported `picomatch` advisory and document a risk disposition.
 2. Re-run full fetched-ref Git-history secret scan and current-tree scan on the exact release candidate; the 19 November Gitleaks workflow passed on the preceding code HEAD. Remediate historical exposed credentials by rotation/revocation if any are found. Never copy secret values into the report.
 3. Complete transitive SBOM and licence-notice review, including CDN-hosted QR encoder, Google Fonts, and cdnjs assets.
 4. Confirm seller rights for all original code, copy, graphics, logos, fonts, icons, and included assets.
@@ -82,3 +83,8 @@ Before the release archive is created, verify that buyer-facing placeholders rem
 - This manifest is not the final ZIP and does not certify that every listed file is legally distributable.
 - Dynamic QR, redirect resolver, campaign analytics, cloud-synced projects, and active AdSense are not included.
 - Do not add a conventional root `LICENSE` that could imply an open-source grant. Use `APPLICATION-LICENSE.md` for the seller-approved proprietary/non-exclusive model. Third-party notice requirements remain open pending final licence verification.
+
+
+## Buyer runtime dependency isolation — 1 January 2027
+
+A separate buyer runtime manifest has been added at `distribution-staging/package.json`. It pins only `@neondatabase/serverless@1.2.1`, the runtime package used by the optional Admin database-health probe. The buyer ZIP must copy this manifest and its generated lockfile to the archive root as `package.json` and `package-lock.json`. The already-compiled `assets/tailwind.generated.css` is included, so the buyer does not need the Tailwind build toolchain to deploy the delivered application. Exclude the seller root package manifest/lockfile, `tailwindcss`, and `dlv@1.1.3` from the buyer ZIP. The new CI gate runs `npm install --package-lock-only`, `npm ci`, and asserts that the buyer lockfile contains neither Tailwind nor dlv. This is a packaging isolation measure, not a claim that the seller development dependency is removed from the repository or that all third-party legal review is complete.
