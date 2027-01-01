@@ -1,6 +1,6 @@
 # QRnode — AS-IS Commercial Feature Matrix
 
-Status basis: repository audit and owner-reported Preview checks updated 18 November 2026. This is a disclosure matrix, not a certification that every live workflow has been re-tested. This is a disclosure matrix, not a certification that every live workflow has been re-tested.
+Status basis: repository audit and recorded owner-reported Preview checks, reviewed 2 January 2027. This is a disclosure matrix, not a certification that every live workflow has been re-tested.
 
 ## Included in the current Static QR Edition scope
 
