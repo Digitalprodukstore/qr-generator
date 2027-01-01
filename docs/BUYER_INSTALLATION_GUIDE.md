@@ -23,6 +23,8 @@ Create these resources in the buyer's own accounts. The seller's Vercel, Upstash
 5. Keep the first deployment in Preview while configuring and testing.
 6. Use the repository's normal build settings. Install dependencies with `npm ci`; the project does not currently provide a standalone `npm start` command.
 
+The delivered ZIP uses the buyer-only `package.json` and `package-lock.json`, containing only the pinned Neon serverless runtime dependency used by the optional database-health endpoint. The already-compiled stylesheet is included at `assets/tailwind.generated.css`; Tailwind build tooling is not required for deployment, and no CSS rebuild step is needed.
+
 Do not connect the buyer's copy to the seller's repository or Vercel project.
 
 ## 3. Create the buyer's own Admin credentials
