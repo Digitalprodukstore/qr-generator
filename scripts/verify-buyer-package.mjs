@@ -99,6 +99,20 @@ for (const target of links) {
 }
 if (!failures.some(item => item.includes('Buyer README'))) pass('buyer README local links resolve within the candidate allowlist');
 
+
+const privacy = fs.readFileSync(path.join(root, 'privacy.html'), 'utf8');
+if (!/Google Fonts/i.test(privacy) || !/cdnjs/i.test(privacy) || !/qrcode-generator/i.test(privacy)) {
+  fail('Buyer privacy page must disclose remote Google Fonts and cdnjs QR encoder requests');
+} else {
+  pass('buyer privacy page discloses remote font and QR encoder providers');
+}
+for (const excluded of ['package.json', 'package-lock.json', 'docs/PRE_SALE_AUDIT.md', 'docs/THIRD_PARTY_RUNTIME_ASSET_REVIEW.md', 'db/migrations', 'api/_dynamicQrValidation.js']) {
+  if (files.some(([source]) => source === excluded || source.startsWith(excluded + '/'))) {
+    fail('Seller-only or out-of-scope path entered buyer allowlist: ' + excluded);
+  }
+}
+if (!failures.some(item => item.includes('Seller-only'))) pass('seller development manifests, internal audits, and Dynamic QR groundwork are excluded');
+
 const destinations = new Set();
 for (const [, destination] of files) {
   if (destinations.has(destination)) fail('Duplicate archive destination: ' + destination);
