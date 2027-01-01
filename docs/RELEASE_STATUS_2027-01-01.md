@@ -45,3 +45,56 @@ These are automated CI/browser checks. They do not establish physical-device cam
 **Current engineering CI and Preview deployment: PASS. Commercial release / Codester submission: NOT READY.**
 
 Do not merge PR #5, promote or deploy Production, change Production configuration, run database migrations, or build/deliver the final ZIP while the release blockers above remain open. Production domain `https://qrnode.boothpro.my.id/` remains locked.
+
+
+## Latest verified release evidence — 1 January 2027, HEAD e02ba7bac5e89a71d8468b6eaa30847752afe7b5
+
+### Engineering checks on exact HEAD
+
+All push and pull-request workflow runs associated with this exact HEAD completed successfully:
+- QR Generator checks: all four jobs PASS (static checks, Phase 1 checks, Admin auth tests, browser QR regression).
+- Phase 2 premium static checks: PASS.
+- Phase 3 schema guard: PASS.
+- Full Git History Secret Scan: PASS.
+- CycloneDX SBOM generation: PASS.
+- Buyer package preflight: PASS.
+
+The browser workflow reported zero npm audit vulnerabilities at the run time and verified:
+- 18 QR payload categories independently decode to their expected payloads.
+- Square, rounded, and dots QR patterns independently decode.
+- PNG and SVG exports work; 2048×2048 exports for all three patterns independently decode and preserve the SVG shape.
+- Premium Design Studio five presets, manual contrast changes, save/load/delete project round-trip, and unsafe sponsor URL rejection.
+- Five responsive viewports (320×740, 375×812, 430×932, 768×1024, 1024×768) without horizontal overflow or clipped primary QR controls.
+- No uncaught browser JavaScript errors in the tested generator/export flows.
+- Admin authentication suite passes its 25 assertions, including tampered/expired sessions, logout revocation, rate limiting and same-origin settings validation.
+
+### Buyer package preparation
+
+- New script: `scripts/verify-buyer-package.mjs`.
+- New workflow: `.github/workflows/buyer-package-preflight.yml`.
+- Preflight verifies 35 explicit candidate files, unique archive paths, local buyer README links, buyer-only runtime manifest/lockfile, seller-only exclusions, privacy disclosures, and third-party notice coverage. All checks PASS.
+- New buyer-facing notice inventory: `docs/THIRD_PARTY_ASSET_NOTICES.md`, linked from the buyer README and included in the candidate allowlist.
+- The buyer lockfile pins only `@neondatabase/serverless@1.2.1`; it excludes `dlv` and Tailwind build tooling. Seller root package manifests are excluded.
+- **No ZIP was created.** Preflight is a dry-run candidate validator, not release approval or archive validation.
+
+### Dependency and asset gate reclassification
+
+The earlier `dlv@1.1.3` notice issue is **not a buyer-package redistribution blocker**: the seller root build manifest/lockfile and Tailwind toolchain are excluded from the candidate archive, and the exact buyer-only lockfile does not contain `dlv`. Keep it in the seller's internal development SBOM and review it if seller build dependencies change; do not invent a copyright notice or add it to buyer notices as though it were shipped.
+
+The buyer notice inventory now records the upstream licensing and runtime status for qrcode-generator 1.4.4 (MIT), Geist (OFL-1.1), Inter (OFL-1.1), Material Symbols (Apache-2.0), compiled Tailwind CSS output (MIT), and the pinned Neon runtime package (MIT). The QR encoder and fonts remain remote, not bundled. Their exact live CDN responses are not pinned; the buyer must retain privacy disclosure and re-check remote references if changing/self-hosting assets. This inventory is not legal advice or a formal legal opinion.
+
+### Current Preview
+
+- Matching Preview deployment for this exact HEAD: **READY**.
+- URL: https://qr-generator-lw8dsbuzj-risakil.vercel.app
+- Production domain remains locked and untouched.
+
+### Remaining release blockers
+
+1. Physical-device acceptance: scan representative QR codes using real phone cameras and test downloaded PNG/SVG/share behavior on physical iOS and Android devices — **NOT TESTED**.
+2. Buyer-owned Admin acceptance: deploy a clean buyer copy with buyer-owned Vercel and Upstash resources, then test Admin login, logout, expiry, rate limiting, shared settings persistence and cross-browser sync. Current seller Preview has no buyer-owned Upstash; its Admin settings endpoint returned 503 and persistence is therefore **NOT TESTED** in that environment.
+3. Replace template seller/business/contact values with accurate details before public listing or publication. Do not use `support@example.com`, `Nama Bisnis Anda`, or WhatsApp replacement text as real details.
+4. After gates 1–3 close, build the final archive from the approved allowlist, inspect archive paths, scan archive contents for secrets, extract to a clean directory, run buyer install, deploy buyer Preview, and record SHA-256 checksum. Final ZIP remains **NOT BUILT**.
+5. Finalize Codester screenshots/demo, support/update/pricing fields and verify listing copy against the current selected Codester Regular/Extended licence terms.
+
+**Decision: Engineering CI and Preview PASS; commercial release/Codester submission NOT READY.** PR #5 remains Draft/open/unmerged. Do not merge, promote, or touch Production `https://qrnode.boothpro.my.id/`.
