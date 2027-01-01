@@ -102,15 +102,33 @@ async function test(name, fn) {
   await test('tampered session cookie is rejected', async () => assert.equal((await call(session, 'GET', {}, { cookie: 'qr_admin_session=1799999999.invalid' })).json().authenticated, false));
   await test('expired but correctly signed session is rejected', async () => {
     const expiry = String(Math.floor(Date.now() / 1000) - 60);
-    const signature = crypto.createHmac('sha256', process.env.ADMIN_SESSION_SECRET).update(expiry).digest('base64url');
-    const r = await call(session, 'GET', {}, { cookie: `qr_admin_session=${expiry}.${signature}` });
+    const sessionId = 'b'.repeat(64);
+    const signature = crypto.createHmac('sha256', process.env.ADMIN_SESSION_SECRET)
+      .update(expiry + '.' + sessionId).digest('base64url');
+    const r = await call(session, 'GET', {}, {
+      cookie: `qr_admin_session=${expiry}.${sessionId}.${signature}`
+    });
     assert.equal(r.json().authenticated, false);
   });
   await test('session endpoint rejects wrong HTTP method', async () => assert.equal((await call(session, 'POST')).statusCode, 405));
-  await test('logout clears cookie', async () => {
-    const r = await call(logout, 'POST');
+  await test('logout clears cookie and revokes the server-side session', async () => {
+    const expiry = String(Math.floor(Date.now() / 1000) + 3600);
+    const sessionId = 'c'.repeat(64);
+    const signature = crypto.createHmac('sha256', process.env.ADMIN_SESSION_SECRET)
+      .update(expiry + '.' + sessionId).digest('base64url');
+    const cookie = `qr_admin_session=${expiry}.${sessionId}.${signature}`;
+    redis.set('qr-admin-session:' + sessionId, '1');
+
+    const before = await call(session, 'GET', {}, { cookie });
+    assert.equal(before.json().authenticated, true);
+
+    const r = await call(logout, 'POST', {}, { cookie });
     assert.equal(r.statusCode, 200);
     assert.match(r.headers['set-cookie'], /Max-Age=0/);
+    assert.equal(r.json().revoked, true);
+
+    const after = await call(session, 'GET', {}, { cookie });
+    assert.equal(after.json().authenticated, false);
   });
   await test('logout rejects wrong HTTP method', async () => assert.equal((await call(logout, 'GET')).statusCode, 405));
   await test('login fails closed when session secret is too short', async () => {
