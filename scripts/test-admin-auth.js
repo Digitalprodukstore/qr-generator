@@ -99,7 +99,15 @@ async function test(name, fn) {
     const cookie = r.headers['set-cookie'].split(';')[0];
     assert.equal((await call(session, 'GET', {}, { cookie })).json().authenticated, true);
   });
-  await test('tampered session cookie is rejected', async () => assert.equal((await call(session, 'GET', {}, { cookie: 'qr_admin_session=1799999999.invalid' })).json().authenticated, false));
+  await test('tampered but structurally valid session signature is rejected', async () => {
+    const expiry = String(Math.floor(Date.now() / 1000) + 3600);
+    const sessionId = 'd'.repeat(64);
+    const invalidSignature = 'e'.repeat(43);
+    const r = await call(session, 'GET', {}, {
+      cookie: `qr_admin_session=${expiry}.${sessionId}.${invalidSignature}`
+    });
+    assert.equal(r.json().authenticated, false);
+  });
   await test('expired but correctly signed session is rejected', async () => {
     const expiry = String(Math.floor(Date.now() / 1000) - 60);
     const sessionId = 'b'.repeat(64);
