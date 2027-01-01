@@ -108,6 +108,21 @@ jobs:
           grep -q '.bg-background' assets/tailwind.generated.css
           grep -q '.text-body-md' assets/tailwind.generated.css
           ! grep -q 'cdn.tailwindcss.com' index.html en/index.html
+      - name: Generate and verify buyer-only production lockfile
+        run: |
+          npm install --package-lock-only --ignore-scripts --prefix distribution-staging
+          npm ci --ignore-scripts --prefix distribution-staging
+          node <<'NODE'
+          const fs = require('node:fs');
+          const pkg = JSON.parse(fs.readFileSync('distribution-staging/package.json', 'utf8'));
+          const lock = JSON.parse(fs.readFileSync('distribution-staging/package-lock.json', 'utf8'));
+          if (pkg.devDependencies || pkg.scripts) throw new Error('Buyer manifest must not include development dependencies or build scripts.');
+          if (pkg.dependencies?.['@neondatabase/serverless'] !== '1.2.1') throw new Error('Buyer manifest must pin the verified Neon runtime dependency.');
+          const names = Object.keys(lock.packages || {});
+          if (names.some(name => /node_modules\/(?:dlv|tailwindcss)(?:\/|$)/.test(name))) throw new Error('Buyer lockfile must exclude Tailwind build tooling and dlv.');
+          if (lock.packages?.['']?.devDependencies) throw new Error('Buyer lockfile root must not contain devDependencies.');
+          console.log('PASS: buyer-only lockfile installs the Neon runtime dependency and excludes Tailwind/dlv.');
+          NODE
       - name: Install Chromium browser
         run: npx playwright install --with-deps chromium
       - name: Serve page
@@ -465,7 +480,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin "$GITHUB_REF_NAME"
           git rebase "origin/$GITHUB_REF_NAME"
-          git add package-lock.json assets/tailwind.generated.css
+          git add package-lock.json assets/tailwind.generated.css distribution-staging/package-lock.json
           if ! git diff --cached --quiet; then
             git commit -m "build: compile Tailwind CSS and lock dependencies"
             git push origin HEAD:$GITHUB_REF_NAME
