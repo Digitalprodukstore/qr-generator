@@ -1,0 +1,48 @@
+name: QRnode buyer package preflight
+
+on:
+  push:
+    branches: ["fix/**"]
+    paths:
+      - "scripts/verify-buyer-package.mjs"
+      - "distribution-staging/package.json"
+      - "distribution-staging/package-lock.json"
+      - "docs/BUYER_README.md"
+      - "docs/BUYER_INSTALLATION_GUIDE.md"
+      - "docs/BUYER_HANDOVER_CHECKLIST.md"
+      - "docs/AS_IS_FEATURE_MATRIX.md"
+      - "docs/GLOBAL_ADMIN_SETTINGS_SETUP.md"
+      - "APPLICATION-LICENSE.md"
+      - "index.html"
+      - "en/index.html"
+      - "about.html"
+      - "contact.html"
+      - "disclaimer.html"
+      - "faq.html"
+      - "privacy.html"
+      - "terms.html"
+      - "tutorial.html"
+      - "use-cases.html"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "admin-settings.js"
+      - "qrnode-upgrade.js"
+      - "api/**"
+      - "assets/tailwind.generated.css"
+      - "vercel.json"
+      - ".gitignore"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify explicit buyer package allowlist
+        run: node scripts/verify-buyer-package.mjs
