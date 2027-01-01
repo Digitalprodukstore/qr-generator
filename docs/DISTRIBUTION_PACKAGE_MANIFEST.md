@@ -21,7 +21,6 @@ Include application files required for the buyer to build and deploy the current
 - `admin-settings.js`.
 - `qrnode-upgrade.js` (required: both Indonesian and English generator pages load this script for the 18 QR categories, payload validation, Design Studio, and export features).
 - `api/_adminAuth.js`, `api/_adminRateLimit.js`, `api/_redisFetch.js`, `api/_sameOrigin.js`, and `api/admin/{database-health,login,logout,session,settings}.js` (the server-side Admin features required by this edition).
-- `assets/tailwind.generated.css`.
 - `distribution-staging/package.json` and the generated `distribution-staging/package-lock.json` as the buyer runtime manifest/lockfile (copy these to the ZIP root as `package.json` and `package-lock.json`).
 - `assets/tailwind.generated.css` as the precompiled stylesheet. Do not include Tailwind build tooling in the buyer runtime package; the buyer does not need to rebuild CSS to deploy the delivered application.
 - The root `package.json` and `package-lock.json` from the seller development environment are **not** included. Use the buyer-only manifest and lockfile from `distribution-staging/` instead. This keeps the `tailwindcss` build toolchain and transitive `dlv@1.1.3` out of the buyer dependency installation.
