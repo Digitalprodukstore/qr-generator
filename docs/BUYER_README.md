@@ -17,8 +17,9 @@ This is the **Static QR Edition (AS-IS)**. It does not include Dynamic QR manage
 
 ## Requirements
 
-- Node.js and npm (supported Node.js LTS recommended).
+- Node.js 20 or newer and npm (for dependency installation and local tooling).
 - A Vercel account/project to deploy the serverless Admin API.
+- The delivered package includes the already-compiled local stylesheet at `assets/tailwind.generated.css`; the buyer runtime manifest intentionally excludes the Tailwind build toolchain. No Tailwind rebuild is required to deploy or run the delivered application.
 - An Upstash Redis database for Admin sessions, login rate limiting, and shared settings.
 - Optional Neon PostgreSQL only if the Admin database-health probe is needed; it is not required for static QR generation or settings storage.
 
