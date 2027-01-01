@@ -111,3 +111,14 @@ The Inter font's upstream project now has direct, first-party licence evidence r
 This closes the prior gap in identifying Inter's upstream family licence and copyright attribution. It does **not** pin or byte-verify the dynamic CSS/font binaries returned by the Google Fonts API used by QRnode. The current implementation still requests Inter remotely; no Inter font file or OFL text was added to the source archive. Continue disclosing the Google Fonts request in the privacy notice. If Inter is later self-hosted or bundled, preserve the full OFL notice and verify the exact downloaded font revision and metadata.
 
 Evidence references: upstream Inter licence and repository, plus Google Fonts' Inter family metadata. This is source/licence provenance evidence, not a legal opinion or a final runtime-binary verification.
+
+
+## 8. Buyer runtime isolation update — 1 January 2027
+
+The buyer runtime dependency manifest is now maintained separately at `distribution-staging/package.json` and `distribution-staging/package-lock.json`. It is intended to be copied to the root of the buyer ZIP as `package.json` and `package-lock.json`. The manifest pins `@neondatabase/serverless@1.2.1` for the optional database-health endpoint. The browser CI successfully ran the buyer-only `npm ci` and checked that the generated buyer lockfile contains neither Tailwind build tooling nor `dlv`.
+
+This isolates the unresolved `dlv@1.1.3` notice issue from the buyer dependency installation; it does **not** remove `dlv` from the seller development lockfile or remove seller-side SBOM/notice obligations. Do not treat this as a final legal clearance. The final archive still needs an SBOM/notice review of the exact buyer package and all remotely loaded runtime assets.
+
+The following runtime assets remain remote and are not included in the buyer package: qrcode-generator 1.4.4 via cdnjs; Geist and Inter font files via Google Fonts; Material Symbols via Google Fonts. Existing HTML uses more than one Material Symbols CSS request with different axis declarations; do not consolidate or self-host these requests without checking glyph/axis behavior and the exact served font files. Keep the privacy disclosure describing remote requests. No physical-device test or final archive scan is implied by the CI lockfile test.
+
+**Status remains PARTIAL / RELEASE BLOCKER.** The buyer-only npm dependency check passed, but external runtime asset rights/notice/privacy review, exact archive verification, physical-device acceptance, and buyer-owned deployment remain open.
