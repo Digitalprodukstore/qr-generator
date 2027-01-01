@@ -12,6 +12,7 @@ on:
       - "docs/BUYER_HANDOVER_CHECKLIST.md"
       - "docs/AS_IS_FEATURE_MATRIX.md"
       - "docs/GLOBAL_ADMIN_SETTINGS_SETUP.md"
+      - "docs/THIRD_PARTY_ASSET_NOTICES.md"
       - "APPLICATION-LICENSE.md"
       - "index.html"
       - "en/index.html"
