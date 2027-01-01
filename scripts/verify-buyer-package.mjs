@@ -114,6 +114,13 @@ for (const excluded of ['package.json', 'package-lock.json', 'docs/PRE_SALE_AUDI
 }
 if (!failures.some(item => item.includes('Seller-only'))) pass('seller development manifests, internal audits, and Dynamic QR groundwork are excluded');
 
+
+const notices = fs.readFileSync(path.join(root, 'docs/THIRD_PARTY_ASSET_NOTICES.md'), 'utf8');
+for (const required of ['Kazuhiko Arase', 'SIL Open Font License', 'Apache License, Version 2.0', 'Tailwind Labs, Inc.', 'Permission is hereby granted']) {
+  if (!notices.includes(required)) fail('Third-party notices are missing required attribution/licence text: ' + required);
+}
+if (!failures.some(item => item.includes('Third-party notices'))) pass('buyer package includes the required third-party attribution inventory and Tailwind MIT notice text');
+
 const destinations = new Set();
 for (const [, destination] of files) {
   if (destinations.has(destination)) fail('Duplicate archive destination: ' + destination);
