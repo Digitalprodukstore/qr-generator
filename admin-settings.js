@@ -134,8 +134,45 @@
       new MutationObserver(()=>applyPublicFeatureFlags()).observe(target,{childList:true,subtree:true});
     }
   }
+  
+  async function injectAccountSettings() {
+    const view=$("view-admin");
+    if(!view||$("qrAdminAccountSettings"))return;
+    const topBar=view.firstElementChild?.firstElementChild;
+    const section=document.createElement("section");
+    section.id="qrAdminAccountSettings";
+    section.className="rounded-2xl border border-outline-variant bg-surface p-4 sm:p-5 flex flex-col gap-4";
+    section.innerHTML='<div><h2 class="font-headline-sm text-headline-sm">Keamanan & Akun Admin</h2><p class="text-sm text-on-surface-variant mt-1">Ubah email, kata sandi, dan PIN langsung dari dashboard. Perubahan akan menonaktifkan sesi Admin yang sedang aktif di perangkat lain.</p></div><form id="qrAdminAccountForm" class="grid grid-cols-1 md:grid-cols-2 gap-3"><label class="flex flex-col gap-1 text-sm">Email saat ini<input id="qrCurrentEmail" type="email" autocomplete="username" required class="rounded-xl border p-3"></label><label class="flex flex-col gap-1 text-sm">Kata sandi saat ini<input id="qrCurrentPassword" type="password" autocomplete="current-password" required class="rounded-xl border p-3"></label><label class="flex flex-col gap-1 text-sm">PIN saat ini<input id="qrCurrentPin" type="password" inputmode="numeric" autocomplete="one-time-code" required class="rounded-xl border p-3"></label><div class="hidden md:block"></div><label class="flex flex-col gap-1 text-sm">Email baru<input id="qrNewEmail" type="email" autocomplete="email" required class="rounded-xl border p-3"></label><label class="flex flex-col gap-1 text-sm">Kata sandi baru (min. 12 karakter)<input id="qrNewPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required class="rounded-xl border p-3"></label><label class="flex flex-col gap-1 text-sm">PIN baru (6–12 digit)<input id="qrNewPin" type="password" inputmode="numeric" pattern="[0-9]{6,12}" minlength="6" maxlength="12" autocomplete="new-password" required class="rounded-xl border p-3"></label><div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-3"><button type="submit" id="qrAdminAccountSave" class="rounded-xl bg-secondary px-5 py-3 font-semibold text-on-secondary">Simpan Perubahan Akun</button><p id="qrAdminAccountStatus" role="status" aria-live="polite" class="text-sm text-on-surface-variant">Memuat akun Admin…</p></div></form><p class="text-xs text-on-surface-variant">Kredensial disimpan sebagai hash di Redis. Simpan kredensial baru dengan aman. Jika lupa, pemulihan akun memerlukan akses pemilik ke konfigurasi server.</p>';
+    if(topBar)topBar.insertAdjacentElement("afterend",section);else view.prepend(section);
+    const form=$("qrAdminAccountForm");
+    try{
+      const response=await fetch("/api/admin/account",{credentials:"same-origin",cache:"no-store"});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(result.error||"Gagal memuat akun Admin.");
+      $("qrCurrentEmail").value=result.email||"";
+      $("qrNewEmail").value=result.email||"";
+      $("qrAdminAccountStatus").textContent=result.source==="dashboard"?"Akun dikelola melalui dashboard.":"Akun saat ini masih menggunakan konfigurasi awal server.";
+    }catch(error){$("qrAdminAccountStatus").textContent=error.message;}
+    form.addEventListener("submit",async event=>{
+      event.preventDefault();
+      const button=$("qrAdminAccountSave"),status=$("qrAdminAccountStatus");
+      button.disabled=true;button.textContent="Menyimpan…";status.textContent="Memverifikasi kredensial dan menyimpan dengan aman…";
+      const payload={currentEmail:$("qrCurrentEmail").value,currentPassword:$("qrCurrentPassword").value,currentPin:$("qrCurrentPin").value,email:$("qrNewEmail").value,password:$("qrNewPassword").value,pin:$("qrNewPin").value};
+      try{
+        const response=await fetch("/api/admin/account",{method:"PUT",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+        const result=await response.json().catch(()=>({}));
+        if(!response.ok||result.saved!==true)throw new Error(result.error||"Perubahan akun gagal disimpan.");
+        status.textContent=result.message||"Akun berhasil diperbarui.";
+        form.reset();
+        setTimeout(()=>{window.location.hash="#login";window.location.reload();},1200);
+      }catch(error){status.textContent=error.message;}
+      finally{button.disabled=false;button.textContent="Simpan Perubahan Akun";}
+    });
+  }
+
   document.addEventListener("DOMContentLoaded",async()=>{
     injectAdminControls();
+    injectAccountSettings();
     await loadGlobalSettings();
     renderFeatureControls();
     observePublicControls();
