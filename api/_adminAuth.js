@@ -4,6 +4,7 @@ const { fetchRedisJson } = require('./_redisFetch');
 const COOKIE_NAME = 'qr_admin_session';
 const SESSION_TTL_SECONDS = 8 * 60 * 60;
 const SESSION_KEY_PREFIX = 'qr-admin-session:';
+const AUTH_VERSION_KEY = 'qr-admin:auth-version:v1';
 
 function sendJson(res, status, payload) {
   res.statusCode = status;
@@ -73,7 +74,7 @@ function issueSessionCookie(res) {
   const expiry = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
   const sessionId = crypto.randomBytes(32).toString('hex');
   const value = expiry + '.' + sessionId + '.' + signSession(expiry, sessionId);
-  return redisCommand(['SET', SESSION_KEY_PREFIX + sessionId, '1', 'EX', SESSION_TTL_SECONDS, 'NX'])
+  return redisCommand(['GET', AUTH_VERSION_KEY]).then(version => redisCommand(['SET', SESSION_KEY_PREFIX + sessionId, version || '1', 'EX', SESSION_TTL_SECONDS, 'NX']))
     .then(result => {
       if (result !== 'OK') throw new Error('SESSION_STORE_UNAVAILABLE');
       res.setHeader('Set-Cookie',
@@ -104,7 +105,8 @@ async function hasValidSession(req) {
   if (!session) return false;
   try {
     const active = await redisCommand(['GET', SESSION_KEY_PREFIX + session.sessionId]);
-    return active === '1';
+    const version = await redisCommand(['GET', AUTH_VERSION_KEY]);
+    return Boolean(active) && active === (version || '1');
   } catch {
     return false;
   }
