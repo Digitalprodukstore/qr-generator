@@ -11,6 +11,7 @@ async function command(commands) {
   const body=commands.length===1?commands[0]:commands;
   const {response,payload}=await fetchRedisJson(endpoint,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!response.ok||!payload||payload.error)throw new Error('STORE_UNAVAILABLE');
+  if(commands.length>1&&(!Array.isArray(payload)||payload.length!==commands.length||payload.some(item=>!item||item.error)))throw new Error('STORE_UNAVAILABLE');
   return commands.length===1?payload.result:payload;
 }
 function hash(value){const salt=crypto.randomBytes(16).toString('hex');return {salt,hash:crypto.scryptSync(value,salt,64).toString('hex')};}
