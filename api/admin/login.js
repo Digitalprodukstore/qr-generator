@@ -103,19 +103,6 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 503, { authenticated: false, error: 'Penyimpanan sesi Admin tidak tersedia. Login belum dapat dilakukan.' });
   }
 };
-), '') + '/pipeline', { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify([['GET', CREDENTIAL_KEY], ['GET', AUTH_VERSION_KEY]]) });
-  if (!response.ok || !Array.isArray(payload) || payload.some(item => item && item.error)) throw new Error('STORE_UNAVAILABLE');
-  const raw = payload[0] && payload[0].result;
-  const version = payload[1] && payload[1].result;
-  if (!raw) return { record: null, migrated: Boolean(version) };
-  try { return { record: JSON.parse(raw), migrated: Boolean(version) }; } catch { throw new Error('STORE_UNAVAILABLE'); }
-}
-function verifyHash(value, record) {
-  if (!record || typeof record.salt !== 'string' || typeof record.hash !== 'string') return false;
-  const actual = crypto.scryptSync(value, record.salt, 64);
-  const expected = Buffer.from(record.hash, 'hex');
-  return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
-}
 
 const { checkAdminLoginRateLimit } = require('../_adminRateLimit');
 
