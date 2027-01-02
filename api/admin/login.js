@@ -5,13 +5,16 @@ const {
 } = require('../_adminAuth');
 
 const CREDENTIAL_KEY = 'qr-admin:credentials:v1';
+const AUTH_VERSION_KEY = 'qr-admin:auth-version:v1';
 async function readStoredCredentials() {
   const url = process.env.UPSTASH_REDIS_REST_URL, token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) throw new Error('STORE_UNAVAILABLE');
-  const { response, payload } = await fetchRedisJson(url.replace(/\\/+$/, ''), { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(['GET', CREDENTIAL_KEY]) });
-  if (!response.ok || !payload || payload.error) throw new Error('STORE_UNAVAILABLE');
-  if (!payload.result) return null;
-  try { return JSON.parse(payload.result); } catch { throw new Error('STORE_UNAVAILABLE'); }
+  const { response, payload } = await fetchRedisJson(url.replace(/\\/+$/, ''), { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify([['GET', CREDENTIAL_KEY], ['GET', AUTH_VERSION_KEY]]) });
+  if (!response.ok || !Array.isArray(payload) || payload.some(item => item && item.error)) throw new Error('STORE_UNAVAILABLE');
+  const raw = payload[0] && payload[0].result;
+  const version = payload[1] && payload[1].result;
+  if (!raw) return { record: null, migrated: Boolean(version) };
+  try { return { record: JSON.parse(raw), migrated: Boolean(version) }; } catch { throw new Error('STORE_UNAVAILABLE'); }
 }
 function verifyHash(value, record) {
   if (!record || typeof record.salt !== 'string' || typeof record.hash !== 'string') return false;
@@ -77,12 +80,14 @@ module.exports = async function handler(req, res) {
   let stored;
   try { stored = await readStoredCredentials(); } catch { return sendJson(res, 503, { authenticated: false, error: 'Penyimpanan akun Admin tidak tersedia.' }); }
   let valid;
-  if (stored) {
+  if (stored.record) {
+    stored = stored.record;
     const emailMatches = constantTimeEqual(email, stored.email);
     const passwordMatches = verifyHash(password, stored.password);
     const pinMatches = verifyHash(pin, stored.pin);
     valid = emailMatches & passwordMatches & pinMatches;
   } else {
+    if (stored.migrated) return sendJson(res, 503, { authenticated: false, error: 'Data akun Admin tidak ditemukan. Pemulihan melalui pemilik instalasi diperlukan.' });
     const emailMatches = constantTimeEqual(email, process.env.ADMIN_EMAIL.trim().toLowerCase());
     const passwordMatches = constantTimeEqual(password, process.env.ADMIN_PASSWORD);
     const pinMatches = constantTimeEqual(pin, process.env.ADMIN_PIN);
