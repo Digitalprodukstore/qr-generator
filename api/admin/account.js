@@ -41,7 +41,7 @@ module.exports=async function(req,res){
   const pinOk=existing?verify(currentPin,existing.pin):constantTimeEqual(currentPin,process.env.ADMIN_PIN||'');
   if(!(emailOk&passOk&pinOk))return sendJson(res,401,{error:'Kredensial saat ini tidak cocok.'});
   const next={version:1,email,password:hash(password),pin:hash(pin),updatedAt:new Date().toISOString()};
-  await command([[ 'SET',KEY,JSON.stringify(next)],['INCR',VERSION_KEY]]);
+  await command([[ 'SET',KEY,JSON.stringify(next)],['SET',VERSION_KEY,String(Date.now())]]);
   res.setHeader('Set-Cookie','qr_admin_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0');
   return sendJson(res,200,{saved:true,email,reauthenticationRequired:true,message:'Kredensial berhasil diperbarui. Semua sesi Admin lama telah dinonaktifkan. Login kembali dengan kredensial baru.'});
  }catch{return sendJson(res,503,{error:'Gagal menyimpan kredensial ke Redis. Tidak ada perubahan yang dikonfirmasi.'});}
