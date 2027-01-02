@@ -1,6 +1,25 @@
+const crypto = require('node:crypto');
+const { fetchRedisJson } = require('../_redisFetch');
 const {
   sendJson, secretsConfigured, constantTimeEqual, issueSessionCookie
 } = require('../_adminAuth');
+
+const CREDENTIAL_KEY = 'qr-admin:credentials:v1';
+async function readStoredCredentials() {
+  const url = process.env.UPSTASH_REDIS_REST_URL, token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) throw new Error('STORE_UNAVAILABLE');
+  const { response, payload } = await fetchRedisJson(url.replace(/\\/+$/, ''), { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(['GET', CREDENTIAL_KEY]) });
+  if (!response.ok || !payload || payload.error) throw new Error('STORE_UNAVAILABLE');
+  if (!payload.result) return null;
+  try { return JSON.parse(payload.result); } catch { throw new Error('STORE_UNAVAILABLE'); }
+}
+function verifyHash(value, record) {
+  if (!record || typeof record.salt !== 'string' || typeof record.hash !== 'string') return false;
+  const actual = crypto.scryptSync(value, record.salt, 64);
+  const expected = Buffer.from(record.hash, 'hex');
+  return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
+}
+
 const { checkAdminLoginRateLimit } = require('../_adminRateLimit');
 
 const MAX_LOGIN_BODY_BYTES = 4096;
@@ -55,10 +74,20 @@ module.exports = async function handler(req, res) {
 
   // Evaluate each comparison before combining the results to avoid short-circuiting
   // the credential checks on the first mismatch.
-  const emailMatches = constantTimeEqual(email, process.env.ADMIN_EMAIL.trim().toLowerCase());
-  const passwordMatches = constantTimeEqual(password, process.env.ADMIN_PASSWORD);
-  const pinMatches = constantTimeEqual(pin, process.env.ADMIN_PIN);
-  const valid = emailMatches & passwordMatches & pinMatches;
+  let stored;
+  try { stored = await readStoredCredentials(); } catch { return sendJson(res, 503, { authenticated: false, error: 'Penyimpanan akun Admin tidak tersedia.' }); }
+  let valid;
+  if (stored) {
+    const emailMatches = constantTimeEqual(email, stored.email);
+    const passwordMatches = verifyHash(password, stored.password);
+    const pinMatches = verifyHash(pin, stored.pin);
+    valid = emailMatches & passwordMatches & pinMatches;
+  } else {
+    const emailMatches = constantTimeEqual(email, process.env.ADMIN_EMAIL.trim().toLowerCase());
+    const passwordMatches = constantTimeEqual(password, process.env.ADMIN_PASSWORD);
+    const pinMatches = constantTimeEqual(pin, process.env.ADMIN_PIN);
+    valid = emailMatches & passwordMatches & pinMatches;
+  }
 
   if (!valid) return sendJson(res, 401, { authenticated: false, error: 'Email, kata sandi, atau PIN tidak sesuai.' });
 
