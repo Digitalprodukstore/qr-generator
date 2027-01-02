@@ -13,7 +13,7 @@ Status basis: repository audit and recorded owner-reported Preview checks, revie
 | Sharing | Mobile share support where browser/device supports it | Native share availability depends on browser and OS. |
 | Saved projects | Up to eight recent projects via browser localStorage | Browser/device-local; not cloud synced and may be removed when site data is cleared. |
 | Language and layout | Indonesian/English interface; responsive layout | Final bilingual and mobile regression remains a buyer-acceptance item. |
-| Admin | Server-side Admin authentication and global settings for 18 QR categories | Requires Vercel environment secrets and Upstash Redis. Owner confirmed Preview login, global settings persistence after refresh, and cross-browser sync on 18 Nov 2026; logout, expiry, and failure-mode tests remain outstanding. |
+| Admin | Server-side Admin authentication and global settings for 18 QR categories | Requires buyer-owned Vercel environment secrets and Upstash Redis. Automated Admin-auth suite (25 assertions) PASS for tampered/expired session rejection, logout revocation, login rate limiting, and same-origin validation. Live buyer-owned Vercel + Upstash integration acceptance remains NOT TESTED. The seller Preview without buyer-owned Upstash is expected to return 503 for shared settings. |
 | Public information | Privacy, Terms, FAQ, Tutorial, Use Cases, Contact and related pages | Owner/legal identity, contact, policies and domain references must be approved before resale/release. |
 
 ## Explicitly not included / not represented as complete
