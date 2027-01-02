@@ -1,12 +1,12 @@
 # QRnode — Codester Listing Draft (Seller Internal)
 
 **Status:** DRAFT — NOT READY FOR SUBMISSION  
-**Checkpoint:** 2 January 2027 — refreshed after live GitHub/Vercel verification  
+**Checkpoint:** 2 January 2027 — refreshed after exact-SHA GitHub/Vercel verification  
 **Seller / author display name:** Digital Produk Store  
-**Temporary support email:** Namachanel89@gmail.com — confirm before publication if it changes  
+**Temporary support email:** Namachanel89@gmail.com — temporary; confirm permanent public contact before submission  
 **WhatsApp:** 0881022062137  
 **Working branch:** `fix/qrnode-phase1-adoption-2026-11-02`  
-**Current Preview:** https://qr-generator-2pylhsf4p-risakil.vercel.app (READY; exact documentation HEAD `d6476e106815fbd90ec088e4ff021f10cabd1fb3`; Preview only)  
+**Latest verified Preview before this listing refresh:** https://qr-generator-qnd405ly9-risakil.vercel.app (READY; exact branch HEAD `73044c6a10d1251ed7c59aaef9e8dbd3eeb54d78`; Preview only)  
 **Production:** `https://qrnode.boothpro.my.id/` — LOCKED; do not alter or promote.
 
 This document is seller-internal preparation material and must not be included in the buyer download package.
@@ -14,15 +14,15 @@ This document is seller-internal preparation material and must not be included i
 ## 1. Marketplace fields — proposed
 
 - **Item name:** QRnode — Static QR Code Generator with PNG/SVG Export
-- **Category:** Scripts & Code (select the closest currently available subcategory in the live author upload form; do not label this as a PHP script).
+- **Category:** Scripts & Code; choose the closest available subcategory in the live author upload form. Do not describe this as a PHP script.
 - **Short description (under 130 characters):** Create 18 types of static QR codes, customize designs, and export crisp PNG or SVG files in your browser.
 - **Tags:** qr code, qr generator, static qr, png export, svg export, javascript, web app, qr design
-- **Demo URL:** PENDING final demo-access review. The current Preview may be used only if it is publicly accessible and approved for reviewer/buyer demo use. Do not change or promote Production as part of this step.
-- **Video URL:** Optional; not provided yet.
+- **Demo URL:** PENDING final demo-access and reviewer-access review. The current Preview may be used only if public access is intentionally approved; do not use or promote Production.
+- **Video URL:** Optional; not provided.
 - **Price:** PENDING seller decision.
 - **Development time:** PENDING; enter a truthful estimate of actual development hours, not installation time.
 - **Support period / updates:** PENDING seller decision. Do not promise an unapproved duration.
-- **Public support email:** Temporary email supplied above; confirm final publication address before submission.
+- **Public support email:** Current email is temporary; confirm before publication.
 
 ## 2. Full description draft (English)
 
@@ -42,7 +42,7 @@ Choose a QR category, enter and validate the required information, customize the
 - Indonesian and English interfaces.
 - Responsive layouts for mobile, tablet, and desktop browsers.
 - Up to eight recent projects stored locally in the same browser.
-- Optional protected Admin area for shared QR-type settings when the buyer configures their own Upstash Redis service.
+- Optional protected Admin area for shared QR-type settings when the buyer configures their own Vercel and Upstash Redis services.
 - Buyer installation documentation and third-party notices.
 
 ### Important scope notes
@@ -61,52 +61,57 @@ The optional Admin feature requires the buyer's own Vercel deployment and Upstas
 
 ### Included documentation
 
-The buyer package is intended to include the buyer README, installation guide, Admin settings setup, feature matrix, handover checklist, application licence notice, and third-party asset/runtime notices.
+The intended buyer package includes an English buyer README, installation guide, Admin settings setup, feature matrix, handover checklist, application licence notice, and third-party asset/runtime notices. Final English proofread and exact archive review are still pending.
 
 ### Licence
 
-The item is licensed under the buyer's selected Codester Regular or Extended licence. The seller retains ownership. Buyers may not resell the item as-is under either licence. Refer to Codester's current licence terms for permitted project use and source-file distribution.
+The seller-approved model is non-exclusive. The buyer receives only the permissions under the Codester Regular or Extended licence actually purchased and current Codester terms. The seller retains ownership of original application IP to the extent owned/licensable by the seller. Buyers may not resell the item as-is under either licence. The Regular licence covers one project; the Extended licence covers multiple projects and may allow source distribution as part of a larger project. Neither licence permits resale of the item as-is. Verify current marketplace wording at submission.
 
-## 3. Required listing assets and fields
+## 3. Codester upload assets and fields
 
-Codester's current upload guide specifies:
-- Main download as a ZIP containing the item and documentation.
+The current official Codester upload guide specifies:
+- Main download: ZIP containing the item and documentation.
 - Preview image: **800 × 400 px**.
-- Icon: **200 × 200 px**; use a designed icon rather than a raw screenshot.
+- Icon: **200 × 200 px**; use a designed icon, not a raw screenshot.
 - Screenshot archive: ZIP containing **3–9 JPG/PNG screenshots**.
-- Product name, short description (up to 130 characters), full description, development time, category/attributes, tags, and price.
+- Product name, short description (up to 130 characters), full description, truthful development time, category/attributes, tags, and price.
 - Live demo URL.
 - YouTube video URL is optional.
+- Item and documentation should be in English.
 
-The upload guide states that the item and documentation should be in English. The buyer package must therefore have a complete English-facing documentation experience before submission; do not assume that Indonesian-only docs are sufficient.
+None of the final preview/icon/screenshot assets have been created or approved yet. The buyer ZIP is not built.
 
-## 4. Current engineering and Preview evidence
+## 4. Latest engineering and Preview evidence
 
-- Latest verified branch HEAD at this checkpoint: `d6476e106815fbd90ec088e4ff021f10cabd1fb3` (`docs: clean up AS-IS matrix status note`).
-- Vercel Preview for the exact latest branch HEAD: **READY** — deployment `dpl_Cr4umMdk5mxLZ9aZuyZuXxyq4oT2`.
-- Preview root, `/contact.html`, and `/privacy.html` returned HTTP 200 in smoke checks.
-- Contact and legal pages intentionally retain buyer-editable business placeholders; seller details are not embedded into buyer templates.
-- Application-code/tested HEAD: `54c9080d8977f27fba5a34f018cca1a9515e9187`.
-- Latest push workflows associated with branch HEAD `d6476e1`: **6/6 completed successfully**, including QR Generator checks, Phase 2, Phase 3 schema guard, Full Git History Secret Scan, CycloneDX SBOM, and QRnode buyer package preflight. The exact application-code/tested HEAD remains `54c9080d8977f27fba5a34f018cca1a9515e9187`; later changes are release/listing documentation only.
-- Buyer package preflight on package-content HEAD `e02ba7bac5e89a71d8468b6eaa30847752afe7b5`: PASS for 35 explicit candidate files. Latest branch run #6 also completed successfully.
-- These checks do not substitute for physical-device acceptance, buyer-owned clean-room deployment, final archive validation, or marketplace approval.
+- Latest verified application-code/tested HEAD remains `54c9080d8977f27fba5a34f018cca1a9515e9187`; subsequent work is release documentation only.
+- Documentation HEAD `73044c6a10d1251ed7c59aaef9e8dbd3eeb54d78`: Vercel Preview **READY**, exact branch/SHA match.
+- Public Preview route smoke checks: **10/10 HTTP 200** (Indonesian/English generator, About, Contact, Privacy, Terms, Disclaimer, FAQ, Tutorial, Use Cases).
+- GitHub Actions for HEAD `73044c6`: **6/6 push workflows PASS** and **4/4 pull-request workflows PASS**. QR Generator checks include locked dependency install, npm high/critical audit gate, local Tailwind compile, buyer-only lockfile install, independent QR decoding, Premium Design Studio, and responsive phone/tablet viewport tests.
+- Buyer package preflight: **PASS** for 35 explicit candidate files, buyer-only runtime manifest/lockfile, README links, privacy disclosure, third-party notices, and seller-only exclusions.
+- Browser automation tests are not physical-device tests. Real iPhone/Android camera scan, mobile browser export/share, and buyer-owned Vercel + Upstash clean-room acceptance remain NOT TESTED.
+- The browser job generated no extra commit because CSS and lockfiles were already in sync.
+- Seller-internal listing file is excluded from the buyer ZIP allowlist.
+
+These checks do not substitute for physical-device acceptance, buyer-owned clean-room deployment, final archive validation, legal review, or marketplace approval.
 
 ## 5. Release blockers — do not submit yet
 
-1. Physical iOS and Android device acceptance — **NOT TESTED**.
-2. Buyer-owned clean-room installation and Admin acceptance with buyer-owned Vercel + Upstash — **NOT TESTED**.
-3. Seller support email remains temporary — confirm final public address before publication.
-4. Final buyer ZIP — **NOT BUILT**; build only after release gates close.
-5. Archive extraction, secret scan, clean install, buyer Preview deployment, and SHA-256 checksum — **NOT TESTED**.
-6. Demo URL selection and public reviewer access review — **PENDING**.
-7. 800×400 preview image, 200×200 icon, and 3–9 clean product screenshots — **NOT CREATED / NOT ACCEPTED**.
+1. Physical iPhone and Android device acceptance — **NOT TESTED**.
+2. Buyer-owned clean-room install and Preview/Admin acceptance using buyer-owned Vercel + Upstash — **NOT TESTED**.
+3. Seller support email remains temporary — confirm permanent public address.
+4. Final buyer ZIP — **NOT BUILT**. After release gates close, build from explicit allowlist, extract, install, test, secret-scan, and record SHA-256.
+5. Final archive dependency/notice review and remote runtime asset/privacy review — **PENDING**. Buyer runtime package excludes seller Tailwind/dlv build tooling; remote QR encoder and Google Fonts assets remain external and disclosed, not bundled.
+6. Demo URL and reviewer access review — **PENDING**.
+7. 800×400 preview image, 200×200 icon, and 3–9 professional screenshots — **NOT CREATED**.
 8. Price, truthful development hours, support/update commitment, and optional video — **PENDING seller decision**.
-9. Complete English buyer documentation review — **PENDING**.
-10. Final third-party rights/notice and current Codester listing-field review — **PENDING**.
+9. Final English proofread and buyer package clean-room review — **PENDING**.
+10. Codester author profile and submission-field review — **PENDING**.
+
+**Release decision: Engineering CI and package preflight are green on the verified HEAD, and the Preview is READY. The product is NOT YET READY for sale/submission because physical-device, buyer-owned deployment, final archive, listing assets, seller decisions and final legal/third-party review are still open.**
 
 ## 6. Guardrails
 
 - This document is seller-internal and excluded from the buyer ZIP allowlist.
 - Keep PR #5 Draft/open/unmerged.
-- Do not merge, promote, deploy to Production, change Production configuration, run migrations, or create/deliver a final ZIP without separate explicit seller approval.
+- Do not merge, promote, deploy to Production, change Production configuration, run database migrations, or create/deliver a final ZIP without separate explicit seller approval.
 - Production domain `https://qrnode.boothpro.my.id/` remains locked and untouched.
