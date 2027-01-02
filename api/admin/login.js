@@ -9,7 +9,7 @@ const AUTH_VERSION_KEY = 'qr-admin:auth-version:v1';
 async function readStoredCredentials() {
   const url = process.env.UPSTASH_REDIS_REST_URL, token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) throw new Error('STORE_UNAVAILABLE');
-  const { response, payload } = await fetchRedisJson(url.replace(/\\/+$/, ''), { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify([['GET', CREDENTIAL_KEY], ['GET', AUTH_VERSION_KEY]]) });
+  const { response, payload } = await fetchRedisJson(url.replace(new RegExp('/+$'), ''), { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify([['GET', CREDENTIAL_KEY], ['GET', AUTH_VERSION_KEY]]) });
   if (!response.ok || !Array.isArray(payload) || payload.some(item => item && item.error)) throw new Error('STORE_UNAVAILABLE');
   const raw = payload[0] && payload[0].result;
   const version = payload[1] && payload[1].result;
