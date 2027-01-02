@@ -4,6 +4,7 @@ const login = require('../api/admin/login');
 const session = require('../api/admin/session');
 const logout = require('../api/admin/logout');
 const settingsHandler = require('../api/admin/settings');
+const accountHandler = require('../api/admin/account');
 const { checkAdminLoginRateLimit, MAX_ATTEMPTS, WINDOW_SECONDS } = require('../api/_adminRateLimit');
 const { fetchRedisJson, REDIS_TIMEOUT_MS } = require('../api/_redisFetch');
 
@@ -251,6 +252,37 @@ async function test(name, fn) {
       host: 'qr.example.test', origin: 'https://qr.example.test', cookie: validAdminCookie()
     });
     assert.equal(r.statusCode, 400);
+  });
+
+  await test('Admin can rotate email, password and PIN from the account endpoint', async () => {
+    const cookie = validAdminCookie();
+    const r = await call(accountHandler, 'PUT', {
+      currentEmail: process.env.ADMIN_EMAIL,
+      currentPassword: process.env.ADMIN_PASSWORD,
+      currentPin: process.env.ADMIN_PIN,
+      email: 'owner@qrnode.test',
+      password: 'new-secure-password-2027',
+      pin: '654321'
+    }, { host: 'qr.example.test', origin: 'https://qr.example.test', cookie });
+    assert.equal(r.statusCode, 200);
+    assert.equal(r.json().saved, true);
+    assert.equal(r.json().reauthenticationRequired, true);
+    const stored = JSON.parse(redis.get('qr-admin:credentials:v1'));
+    assert.equal(stored.email, 'owner@qrnode.test');
+    assert.notEqual(stored.password.hash, 'new-secure-password-2027');
+    assert.notEqual(stored.pin.hash, '654321');
+  });
+  await test('credential rotation invalidates existing Admin sessions', async () => {
+    const cookie = validAdminCookie();
+    const r = await call(session, 'GET', {}, { cookie });
+    assert.equal(r.json().authenticated, false);
+  });
+  await test('new credentials work and previous credentials no longer work', async () => {
+    const oldLogin = await call(login, 'POST', { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD, pin: process.env.ADMIN_PIN });
+    assert.equal(oldLogin.statusCode, 401);
+    const newLogin = await call(login, 'POST', { email: 'owner@qrnode.test', password: 'new-secure-password-2027', pin: '654321' });
+    assert.equal(newLogin.statusCode, 200);
+    assert.match(newLogin.headers['set-cookie'], /HttpOnly/);
   });
   if (process.exitCode) process.exit(process.exitCode);
 })().catch(error => { console.error(error); process.exit(1); });
